@@ -13,6 +13,7 @@ const { MongoStore } = require("connect-mongo");
 const isSignedIn = require("./middleware/is-signed-in");
 const passUserToView = require("./middleware/pass-user-to-view");
 const authCtrl = require("./controllers/auth");
+const listingsCtrl = require("./controllers/listing");
 
 // ---------- MONGODB CONNECTION ------------- //
 mongoose.connect(process.env.MONGODB_URI);
@@ -45,6 +46,8 @@ app.get("/auth/signin", authCtrl.showSignInForm);
 app.post("/auth/signin", authCtrl.signIn);
 app.delete("/auth/signout", authCtrl.signOut);
 app.get("/dashboard", isSignedIn, authCtrl.showDashboard);
+app.get("/listings", listingsCtrl.listing);
+app.get("/listings/new", listingsCtrl.showNewForm);
 
 //error 404
 app.get("/*splat", (req, res) => {
