@@ -17,7 +17,43 @@ const create = async (req, res) => {
   const newListing = await Listing.create(req.body);
   res.redirect("/listings");
 };
-const show = (req, res) => {
-  res.render("listings/show.ejs");
+const show = async (req, res) => {
+  const foundListing = await Listing.findById(req.params.listingId);
+  if (!foundListing) {
+    return res.render("error.ejs", { message: "Listing not found." });
+  }
+  res.render("listings/show.ejs", { listing: foundListing });
 };
-module.exports = { index, showNewForm, create, show };
+const edit = async (req, res) => {
+  const foundListing = await Listing.findById(req.params.listingId);
+  if (!foundListing) {
+    return res.render("error.ejs", { message: "Listing not found." });
+  }
+  res.render("listings/edit.ejs", { listing: foundListing });
+};
+const update = async (req, res) => {
+  const foundListing = await Listing.findById(req.params.listingId);
+  if (!foundListing) {
+    return res.render("error.ejs", { message: "Listing not found." });
+  }
+  await Listing.findByIdAndUpdate(req.params.listingId, req.body);
+  res.redirect(`/listings/${req.params.listingId}`);
+};
+const deleteListing = async (req, res) => {
+  const foundListing = await Listing.findById(req.params.listingId);
+  if (!foundListing) {
+    return res.render("error.ejs", { message: "Listing not found." });
+  }
+  await Listing.findByIdAndDelete(req.params.listingId, req.body);
+  res.redirect(`/listings`);
+};
+
+module.exports = {
+  index,
+  showNewForm,
+  create,
+  show,
+  edit,
+  update,
+  deleteListing,
+};

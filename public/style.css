@@ -146,3 +146,19 @@ nav button {
     object-fit: cover;
     border-radius: 0.5rem;
 }
+
+.property-image {
+    width: 100%;
+    max-width: 650px;
+    border-radius: 0.5rem;
+}
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.delete-button {
+    background: var(--danger);
+}
