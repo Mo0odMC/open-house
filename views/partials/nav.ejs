@@ -3,8 +3,8 @@
 
     <div class="nav-links">
         <a href="/listings">Listings</a>
-        <a href="/listings/new">Add Listing</a>
         <% if (user) { %>
+            <a href="/listings/new">Add Listing</a>
             <a href="/dashboard">Dashboard</a>
 
             <form action="/auth/signout?_method=DELETE" method="POST">
