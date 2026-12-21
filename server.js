@@ -46,8 +46,10 @@ app.get("/auth/signin", authCtrl.showSignInForm);
 app.post("/auth/signin", authCtrl.signIn);
 app.delete("/auth/signout", authCtrl.signOut);
 app.get("/dashboard", isSignedIn, authCtrl.showDashboard);
-app.get("/listings", listingsCtrl.listing);
+app.get("/listings", listingsCtrl.index);
 app.get("/listings/new", listingsCtrl.showNewForm);
+app.post("/listings", listingsCtrl.create);
+app.get("/listings/:listingId", listingsCtrl.show);
 
 //error 404
 app.get("/*splat", (req, res) => {
