@@ -33,10 +33,15 @@ const edit = async (req, res) => {
 };
 const update = async (req, res) => {
   const foundListing = await Listing.findById(req.params.listingId);
+  if (req.body.image === "") {
+    delete req.body.image;
+  }
   if (!foundListing) {
     return res.render("error.ejs", { message: "Listing not found." });
   }
-  await Listing.findByIdAndUpdate(req.params.listingId, req.body);
+  await Listing.findByIdAndUpdate(req.params.listingId, req.body, {
+    runValidators: true,
+  });
   res.redirect(`/listings/${req.params.listingId}`);
 };
 const deleteListing = async (req, res) => {
