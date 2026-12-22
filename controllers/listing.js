@@ -11,6 +11,7 @@ let showNewForm = (req, res) => {
 };
 
 const create = async (req, res) => {
+  req.body.owner = req.session.user._id;
   if (req.body.image === "") {
     delete req.body.image;
   }
@@ -18,7 +19,10 @@ const create = async (req, res) => {
   res.redirect("/listings");
 };
 const show = async (req, res) => {
-  const foundListing = await Listing.findById(req.params.listingId);
+  const foundListing = await Listing.findById(req.params.listingId).populate(
+    "owner",
+    "username",
+  );
   if (!foundListing) {
     return res.render("error.ejs", { message: "Listing not found." });
   }
@@ -29,15 +33,21 @@ const edit = async (req, res) => {
   if (!foundListing) {
     return res.render("error.ejs", { message: "Listing not found." });
   }
+  if (!foundListing.owner.equals(req.session.user._id)) {
+    return res.render("error.ejs", { message: "Only the owner can do this." });
+  }
   res.render("listings/edit.ejs", { listing: foundListing });
 };
 const update = async (req, res) => {
   const foundListing = await Listing.findById(req.params.listingId);
-  if (req.body.image === "") {
-    delete req.body.image;
-  }
   if (!foundListing) {
     return res.render("error.ejs", { message: "Listing not found." });
+  }
+  if (!foundListing.owner.equals(req.session.user._id)) {
+    return res.render("error.ejs", { message: "Only the owner can do this." });
+  }
+  if (req.body.image === "") {
+    delete req.body.image;
   }
   await Listing.findByIdAndUpdate(req.params.listingId, req.body, {
     runValidators: true,
@@ -48,6 +58,9 @@ const deleteListing = async (req, res) => {
   const foundListing = await Listing.findById(req.params.listingId);
   if (!foundListing) {
     return res.render("error.ejs", { message: "Listing not found." });
+  }
+  if (!foundListing.owner.equals(req.session.user._id)) {
+    return res.render("error.ejs", { message: "Only the owner can do this." });
   }
   await Listing.findByIdAndDelete(req.params.listingId, req.body);
   res.redirect(`/listings`);

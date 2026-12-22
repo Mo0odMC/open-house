@@ -12,14 +12,20 @@
                 </p>
                 <p class="price">BHD <%= listing.price %>
                 </p>
-                <% if (user) { %>
-                    <div class="actions">
-                        <a class="button" href="/listings/<%= listing._id %>/edit">Edit Listing</a>
-                        <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST">
-                            <button class="delete-button" type="submit">Delete Listing</button>
-                        </form>
-                    </div>
-                    <% } %>
+                <% if (listing.owner?.username) {%>
+                    <p>Listed by <%= listing.owner.username %>
+                    </p>
+                    <%}%>
+
+                        <% if (user && listing.owner?._id?.equals(user._id)) { %>
+                            <p><span class="badge">Your listing</span></p>
+                            <div class="actions">
+                                <a class="button" href="/listings/<%= listing._id %>/edit">Edit Listing</a>
+                                <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST">
+                                    <button class="delete-button" type="submit">Delete Listing</button>
+                                </form>
+                            </div>
+                            <% } %>
 
             </main>
     </body>
