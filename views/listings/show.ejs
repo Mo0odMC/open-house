@@ -16,16 +16,36 @@
                     <p>Listed by <%= listing.owner.username %>
                     </p>
                     <%}%>
+                        <p>
+                            <%= listing.favoritedByUsers.length %> favorites
+                        </p>
 
-                        <% if (user && listing.owner?._id?.equals(user._id)) { %>
-                            <p><span class="badge">Your listing</span></p>
-                            <div class="actions">
-                                <a class="button" href="/listings/<%= listing._id %>/edit">Edit Listing</a>
-                                <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST">
-                                    <button class="delete-button" type="submit">Delete Listing</button>
+                        <% if (user) { %>
+                            <% if (userHasFavorited) { %>
+                                <form action="/listings/<%= listing._id %>/favorites?_method=DELETE" method="POST">
+                                    <button type="submit">Remove from Favorites</button>
                                 </form>
-                            </div>
-                            <% } %>
+                                <% } else { %>
+                                    <form action="/listings/<%= listing._id %>/favorites" method="POST">
+                                        <button type="submit">Add to Favorites</button>
+                                    </form>
+                                    <% } %>
+                                        <% } else { %>
+                                            <p><a href="/auth/signin">Sign in</a> to favorite this listing.</p>
+                                            <% } %>
+
+                                                <% if (user && listing.owner?._id?.equals(user._id)) { %>
+                                                    <p><span class="badge">Your listing</span></p>
+                                                    <div class="actions">
+                                                        <a class="button" href="/listings/<%= listing._id %>/edit">Edit
+                                                            Listing</a>
+                                                        <form action="/listings/<%= listing._id %>?_method=DELETE"
+                                                            method="POST">
+                                                            <button class="delete-button" type="submit">Delete
+                                                                Listing</button>
+                                                        </form>
+                                                    </div>
+                                                    <% } %>
 
             </main>
     </body>

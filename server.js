@@ -53,6 +53,12 @@ app.get("/listings/:listingId", listingsCtrl.show);
 app.get("/listings/:listingId/edit", isSignedIn, listingsCtrl.edit);
 app.put("/listings/:listingId", isSignedIn, listingsCtrl.update);
 app.delete("/listings/:listingId", isSignedIn, listingsCtrl.deleteListing);
+app.post("/listings/:listingId/favorites", isSignedIn, listingsCtrl.favorite);
+app.delete(
+  "/listings/:listingId/favorites",
+  isSignedIn,
+  listingsCtrl.unfavorite,
+);
 
 //error 404
 app.get("/*splat", (req, res) => {
