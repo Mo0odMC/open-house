@@ -10,6 +10,7 @@ const morgan = require("morgan");
 const session = require("express-session");
 const { MongoStore } = require("connect-mongo");
 
+const questionsCtrl = require("./controllers/questions");
 const isSignedIn = require("./middleware/is-signed-in");
 const passUserToView = require("./middleware/pass-user-to-view");
 const authCtrl = require("./controllers/auth");
@@ -59,6 +60,7 @@ app.delete(
   isSignedIn,
   listingsCtrl.unfavorite,
 );
+app.post("/listings/:listingId/questions", isSignedIn, questionsCtrl.create);
 
 //error 404
 app.get("/*splat", (req, res) => {
