@@ -76,20 +76,24 @@ const deleteListing = async (req, res) => {
   res.redirect(`/listings`);
 };
 const favorite = async (req, res) => {
-  const foundListing = await Listing.findById(req.params.listingId);
-
-  if (!foundListing) {
-    return res.render("error.ejs", { message: "Listing not found." });
-  }
+  const foundListing = await Listing.findByIdAndUpdate(
+    req.params.listingId,
+    { $addToSet: { favoritedByUsers: req.session.user._id } },
+    { runValidators: true },
+  );
 
   foundListing.favoritedByUsers.addToSet(req.session.user._id);
 
-  await foundListing.save();
+  await foundListing.save({ validateModifiedOnly: true });
 
   res.redirect(`/listings/${req.params.listingId}`);
 };
 const unfavorite = async (req, res) => {
-  const foundListing = await Listing.findById(req.params.listingId);
+  const foundListing = await Listing.findByIdAndUpdate(
+    req.params.listingId,
+    { $pull: { favoritedByUsers: req.session.user._id } },
+    { runValidators: true },
+  );
 
   if (!foundListing) {
     return res.render("error.ejs", { message: "Listing not found." });
@@ -97,7 +101,7 @@ const unfavorite = async (req, res) => {
 
   foundListing.favoritedByUsers.pull(req.session.user._id);
 
-  await foundListing.save();
+  await foundListing.save({ validateModifiedOnly: true });
 
   res.redirect(`/listings/${req.params.listingId}`);
 };
